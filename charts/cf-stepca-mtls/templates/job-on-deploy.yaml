@@ -1,0 +1,13 @@
+{{- if .Values.cronjob.runOnDeploy.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "cf-stepca-mtls.fullname" . | trunc 52 | trimSuffix "-" }}-on-deploy
+  labels:
+    {{- include "cf-stepca-mtls.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: {{ .Values.cronjob.runOnDeploy.hooks | quote }}
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  {{- include "cf-stepca-mtls.jobSpec" . | nindent 2 }}
+{{- end }}

@@ -15,6 +15,12 @@ cronjob:
   failedJobsHistoryLimit: 3
   backoffLimit: 3
   restartPolicy: OnFailure
+  # Run the job once right after deploying the chart, as a Helm hook,
+  # instead of waiting for the first schedule. Helm waits for the job to
+  # finish, so a failing run marks the install/upgrade as failed.
+  runOnDeploy:
+    enabled: false
+    hooks: post-install,post-upgrade
 
 # Generic env passthrough for the job container, e.g.:
 # env:
